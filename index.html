@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganpati Traders - Real Time Flipbook</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0B1E4B;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',Arial,sans-serif;padding:12px}
+.top{color:#FFC107;font-size:22px;font-weight:800;text-align:center;letter-spacing:.5px}
+.sub{color:#fff;font-size:13px;margin:6px 0 14px;text-align:center;opacity:.9}
+.book{width:min(94vw,760px);aspect-ratio:0.71/1;position:relative;perspective:2000px;cursor:pointer;touch-action:pan-y}
+.page{position:absolute;inset:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);transform-origin:left center;transition:transform .9s cubic-bezier(.4,.1,.2,1);backface-visibility:hidden}
+.page img{width:100%;height:100%;object-fit:cover;display:block}
+.page.flipped{transform:rotateY(-180deg)}
+.controls{display:flex;gap:10px;margin-top:16px}
+button{border:0;padding:13px 20px;border-radius:25px;font-weight:800;font-size:15px;cursor:pointer}
+.prev{background:#fff;color:#0B1E4B}
+.next{background:#FFC107;color:#000}
+.restart{background:transparent;color:#FFC107;border:1.5px solid #FFC107}
+.pageno{color:#FFC107;margin-top:12px;font-weight:700;font-size:14px}
+.hint{color:#fff;font-size:12px;margin-top:6px;opacity:.7}
+</style>
+</head>
+<body>
+<div class="top">🙏 GANPATI TRADERS 🙏</div>
+<div class="sub">Catalogue 2026-27 • Real-Time Flipbook • Page palatne ke liye Book par Tap karo</div>
+
+<div class="book" id="book" onclick="nextPage()">
+  <div class="page" style="z-index:4"><img src="page1.jpg" alt="Page 1 Cover"></div>
+  <div class="page" style="z-index:3"><img src="page2.jpg" alt="Page 2"></div>
+  <div class="page" style="z-index:2"><img src="page3.jpg" alt="Page 3"></div>
+  <div class="page" style="z-index:1"><img src="page4.jpg" alt="Page 4"></div>
+</div>
+
+<div class="controls">
+  <button class="prev" onclick="prevPage();event.stopPropagation()">⬅ Prev</button>
+  <button class="next" onclick="nextPage();event.stopPropagation()">Next Page ➡</button>
+</div>
+<button class="restart" onclick="restart();event.stopPropagation()">🔄 Start Se Dekho</button>
+<div class="pageno" id="pageno">Page 1 / 4</div>
+<div class="hint">Contact / WhatsApp / Address abhi blank hai</div>
+
+<script>
+let cur=0;
+let pages=document.querySelectorAll('.page');
+function nextPage(){
+  if(cur < pages.length){ pages[cur].classList.add('flipped'); cur++; }
+  else { restart(); return; }
+  update();
+}
+function prevPage(){
+  if(cur>0){ cur--; pages[cur].classList.remove('flipped'); update(); }
+}
+function restart(){ pages.forEach(p=>p.classList.remove('flipped')); cur=0; update(); }
+function update(){
+  let show = cur>=4 ? 4 : cur+1;
+  document.getElementById('pageno').innerText='Page '+show+' / 4';
+}
+// Swipe support for mobile
+let startX=0;
+let book=document.getElementById('book');
+book.addEventListener('touchstart',e=>{ startX=e.touches[0].clientX; },{passive:true});
+book.addEventListener('touchend',e=>{
+  let endX=e.changedTouches[0].clientX;
+  if(startX-endX>50) nextPage();
+  if(endX-startX>50) prevPage();
+},{passive:true});
+</script>
+</body>
+</html>
